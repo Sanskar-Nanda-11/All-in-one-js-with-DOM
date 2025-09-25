@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let a = prompt("Enter first number") /* taking input from user */
+        let b = prompt("Enter second number")
+
+        if (isNaN(a) || isNaN(b)) /* here a is number or not ( which is taken as input from user ) is checks using ( isNaN function ) */{
+            // throw SyntaxError(" No we need a number "); /* here it says as its a syntax error */
+            // throw TypeError(" No we need a number "); /* here it says as its a type error */
+            // throw ReferenceError(" No we need a number "); /* here it says as its a reference error */
+            // throw RangeError(" No we need a number "); /* here it says as its a range error */
+            // throw URIError(" No we need a number "); /* here it says as its a uri error */
+            // throw EvalError(" No we need a number "); /* here it says as its a eval error */
+            // throw InternalError(" No we need a number "); /* here it says as its a internal error */
+            // throw AggregateError(" No we need a number "); /* here it says as its a aggregate error */
+            // throw Error(" No we need a number "); /* here it says as its a error */
+            throw new Error(" No we need a number "); /* it says as its a error ( same like line number 25 )*/
+
+        }
+        let sum = parseInt(a) + parseInt(b) /* ( on the above line ) prompt retuns string so , there parse int is 'integer ' convertor , through which the string converts to integer */
+        // console.log ("The sum is " , sum )
+
+
+
+        /* in the below code first the code ( which is inside try function ) will run , if the try function code can not execute then , it will print the errors from catch function */
+        // try {
+        //     console.log(" The Multiplication is " , sum * f )
+        // } catch (error) {
+        //     console.log(" Error Occured ")
+        //     console.log(error) /* Prints the error */
+        //     console.log(error.name) /* Prints the type of error name */
+        //     console.log(error.message) /* Prints the message of error */
+        //     console.log(error.stack) /* Prints the stack of error */
+        // }
+        // finally {
+        //     console.log(" Everything Ended ")
+        // }
+
+        function errorhandling() {
+            
+            try {
+                console.log(" The Multiplication is " , sum * f )
+                return true
+            } catch (error) {
+                console.log(" Error Occured ")
+            //    console.log(error) /* Prints the error */
+            //    console.log(error.name) /* Prints the type of error name */
+            //    console.log(error.message) /* Prints the message of error */
+                   console.log(error.stack) /* Prints the stack ( it means both type of error and message ) of error */
+                return false
+
+            }
+            finally {
+                console.log(" Everything Ended ")
+            }
+        }
+        let sd = errorhandling()
+
+        /* " finally " it is only can be used inside a function ( it not necessary , check yourself ) , if we use this inside a function it will execte  the function */
+        /* if that is a error handling function then it will first run the " try " block if it is runs successfully then it retuns as usual but at the time returns it will also runs the " finally " block and if it is goes opposite of this condition then it will also runs the " finally " block */
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<h2>My First Web Page</h2>
+ <p>My First Paragraph.</p> 
+<div class="box">
+    <p id="demo"></p> 
+<p class="demo"></p>
+<p id="demotrail"></p>
+ <p style="color:orangered;" id="Newtrail"></p> 
+ <p style="color:darkslategray;" id="Newtraild"></p> 
+ <p id="Newpara"></p>
+</div>
+
+<button type="button" onclick="document.write('Welcome to Frontend')">WriteButton</button> <!-- Here The Statement prints what is mentioned after the document.write("Prints This Statement") -->
+
+
+<button type="button" onclick="alert('Welcome to Besant..')">AlertButton</button> <!-- It Shows alert on the top of the page -->
+
+
+<button onclick="window.print()">Print</button> <!-- It PRint by clicking the button (here :- print)-->
+
+
+<button type="button" onclick='document.getElementById("demo").innerHTML = "Hello JavaScript!"'>Click Me!</button><!-- Here The Statement prints what is mentioned after the ".innerHTML " and due to id selector it targats only where the id is written or matches with this statement  -->
+
+
+<button type="button" onclick='document.querySelector(".demo").innerHTML = "Hello Guru"'> Click Here </button> <!-- Here The Statement prints what is mentioned after the ".innerHTML " and due to query selector it targats only fast ( like ex :- if there is two class name called "desk "then it only targat and first " demo " then it exits , no more second or that class targats name "demo " and it print at where the targated id is written or matches with this statement  -->
+
+<button type="button" onclick='document.querySelector(".demo").outerHTML = " Mice Check "'> Click Now </button> <!-- Here The Statement prints what is mentioned after the ".outerHTML " ( same like the above .innerHTML )-->
+
+
+<!-- Note :- .innerHTML is prints the written innerhtml including tags and all but , .innerText is prints the text or you can say the " .innerHtml " like this prints with no html tags and all . 
+ 
+Summary :-  in console ".innerHTML " prints everything with include tags and all but " .innerText " prints not tags only text  and the ".outerHTMl " prints everything with include the inner and outer tags and all but " .outerText " prints not tags only text from mix of outside and inside ( Only Works In Better In console )-->
+
+<script>
+ let result = document.getElementById("Newtrail").innerHTML = "Welcome to Besant Technologies...2025";
+
+ let result4 = document.getElementById("Newtraild").innerText = "Welcome to Besant Technologies...2025";
+
+ /* Plese follow To this file htmlcssjs44.html for more info */
+
+ 
+//  let result2 =document.getElementById("mybutton").innerHTML = " Hello Guruji "
+
+// let result1 = document.getElementById("Newtrail").innerHTML= "Welcome to Besant Technologies...2024";
+
+// let result2 = document.getElementById("Newtrail").innerHTML= "Welcome to Besant Technologies...2024";
+ 
+//  console.warn(result);
+//   console.log(result1);
+//  console.table(result1,result2);
+//  console.table(result2);
+//  alert(result);
+</script>
+<script src="htmlcssjs44.html"></script>
+<script src="htmlcssjs444.html"></script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log(" Murali ")
+        let ds = Math.random();
+        console.log(ds);
+        
+
+        let project1 = new Promise((resolve, reject) => { /* creates a new promise which takes 2 value resolve or rejected */
+            if (ds > 0.5) {
+                setTimeout(() => {
+                    console.log(" I am completed that , and it it above number 0.5");
+                    resolve(" Above Number "); /* here if this condition becames true then it will print the above code then parse the resolve value to its related function , it will parse the value its related the promise name then condition to '.then'  "check line no 49 and 50 " same term for all */
+                }, 2000);
+            } else {
+                  setTimeout(() => {
+                    console.log(" I am completed that , and it it bellow number 0.5");
+                    reject(" Bellow Number ")/* here if this condition becames true then it will print the above code then parse the resolve value to its related function , it will parse the value its related the promise name then condition to '.catch ' "check line no 51 and 52 " same term for all */
+                  }, 2000);
+        }});
+
+        let dsd = Math.random();
+        console.log(dsd);
+
+        let project2 = new Promise((resolve, reject) => {
+            if (dsd > 0.5) {
+                setTimeout(() => {
+                    console.log(" I am completed this , and it it above number 0.5");
+                    resolve(" it is Above Number ");/* here if this condition becames true then it will print the above code then parse the resolve value to its related function , it will parse the value its related the promise name then condition to '.then'  "check line no 55 and 56 " same term for all */
+                }, 2000);
+            } else {
+                  setTimeout(() => {
+                    console.log(" I am completed this , and it it bellow number 0.5");
+                    reject(" it is Bellow Number ")/* here if this condition becames true then it will print the above code then parse the resolve value to its related function , it will parse the value its related the promise name then condition to '.then'  "check line no 57 and 58 " same term for all */
+                  }, 2000);
+        }});
+
+        /* Promise Chaining Is there and promise api is also there , check it out */
+
+
+
+
+        project1.then((f)=>{ /* here it will parse the value ex:- ( in this page :- Above Number ) */
+            console.log(f); /* here it will prints the value ex:- ( in this page :- Above Number ) */
+        }).catch((s)=>{     /* here it will prints the value ex:- ( in this page :- Bellow Number ) */
+            console.log(s);  /* here it will prints the value ex:- ( in this page :- Bellow Number ) */
+        })
+
+        project2.then((f)=>{ /* here it will parse the value ex:- ( in this page :-  it is Above Number  ) */
+            console.log(f); /* here it will prints the value ex:- ( in this page :-  it is Above Number  ) */
+        }).catch((s)=>{      /* here it will prints the value ex:- ( in this page :-  it is Bellow Number  ) */
+            console.log(s);  /* here it will prints the value ex:- ( in this page :-  it is Bellow Number  ) */
+        })
+
+        let ldf = Promise.all([project1, project2]); /* both promise should run , with resolve answer 'it will print both resolve answer' ( if the reject answer will came then it will print only the reject answer with no output 'check yourself by refreshing the page') */
+        console.log(ldf);
+        ldf.then((f)=>{
+            console.log(f);
+        }).catch((s)=>{
+            console.log(s);
+        })
+
+        let ldsf = Promise.allSettled([project1, project2]); /* both promise should run , no mater what answer or both resolved or not and 'it will print resolve  and its answer or it will print reject and its reason  '*/
+        console.log(ldsf);
+        ldsf.then((f)=>{
+            console.log(f);
+        }).catch((s)=>{
+            console.log(s);
+        })
+
+        let ldssf = Promise.race([project1, project2]); /* both promise should run , no mater what answer which of these will run first print first */
+        console.log(ldssf);
+        ldssf.then((f)=>{
+            console.log(f);
+        }).catch((s)=>{
+            console.log(s);
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Event bubbling</title>
+    <style>
+        .nurse {
+            background-color: aliceblue;
+            border: 2px solid black;
+            padding: 30px;
+            margin: 30px;
+            cursor: pointer;
+        }
+
+        .new {
+            background-color: beige;
+            border: 2px solid blue;
+            padding: 10px;
+            margin: 10px;
+            cursor: zoom-in;
+        }
+
+        .cons {
+            background-color: rgb(227, 227, 28);
+            border: 2px solid green;
+            padding: 20px;
+            margin: 20px;
+            cursor: zoom-out;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cons">
+        <div class="new">
+            <div class="nurse">
+                I am Nurse
+            </div>
+        </div>
+    </div>
+    <script>
+
+        /* Too much events in one page or inside the class by class so this called event bubbling */
+        
+        document.querySelector(".nurse").addEventListener("click", (e) => { /* and here you seeing 'e' its  just a object which pasrsing some value , it can be anything */
+            alert("Nurse Was clicked") /* this is an alert , it will show when this was clicked */
+            e.stopPropagation() /* to stop the repetation from this alert or jumping form this alert to others */
+        })
+
+/* Note :- understand from ex :- here when you click the "nurse " then it will show that " nurse was clicked " then it would not stop there it will also print " new was clicked " and this one also print " cons was clicked " this is happening when we do some event bubbling , so while we need to limit this we have to use " stopPropagation() " method to limit this to only one block */
+
+
+        document.querySelector(".new").addEventListener("click", (e) => {
+            alert("New Was clicked")
+            // e.stopPropagation()
+        })
+        document.querySelector(".cons").addEventListener("click", (e) => {
+            alert("Cons was clicked")
+            // e.stopPropagation()
+        })
+
+        function getRandomColor() {
+            let val1 = Math.ceil(0 + Math.random() * 255); /* this function generates random color */
+            let val2 = Math.ceil(0 + Math.random() * 255);
+            let val3 = Math.ceil(0 + Math.random() * 255);
+            return `rgb(${val1}, ${val2}, ${val3})`
+        }
+
+                /* Note :- Set interval is a time based operation , which is happening bellow */
+
+        let a = setInterval(() => { /* this is a command , which is happening during this time duration */ /* here " let a " stroring something value */
+            document.querySelector(".new").style.background = getRandomColor(); /* this is the process happening during the time duration */ /* and yes this is a continuing process , there is no stop or closer in this process */
+        }, 1000); /* this is time duration (in millisecond) */
+
+        clearInterval(a) /* to pause or close the process of set interval ( i believe only happens inside in console ) */
+
+        console.log(a) /* prints the value in console */
+
+        let x = setTimeout(() => { /* this is a command , which is happening during this time duration */ /* here " let x " stroring something value */
+            document.querySelector(".new").style.background = getRandomColor(); /* this is the process stoping at time duration */ /* and yes this is a stop process , it will stop the process at mentioned time duration */
+        }, 1000); /* this is time duration (in millisecond) */
+
+        clearTimeout(x) /* to pause or close the process of set interval ( i believe only happens inside in console ) */
+
+        console.log(x) /* prints the value in console */
+
+       
+
+    </script>
+</body>
+
+</html>

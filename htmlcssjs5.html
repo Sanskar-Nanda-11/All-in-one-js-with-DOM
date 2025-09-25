@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="code">
+        <div class="mandir">
+            I Am Mandir
+        </div>
+    </div>
+    <button id="button"> Click Me </button> <!-- please click the click me on webpage to check the changes -->
+    <button class="buttond"> Click Me </button> <!-- please click the click me on webpage to check the changes -->
+    <button class="buttodnd"> Click That </button> <!-- please click the click me on webpage to check the changes -->
+    <button class="butstodnd"> Click That </button> <!-- please click the click me on webpage to check the changes -->
+    <button class="buztstodnd"> Click right </button> <!-- please click the click me on webpage to check the changes -->
+    <button class="buaztstodnd"> keyboard right </button>
+    <!-- please click the click me on webpage to check the changes -->
+
+
+    <script>
+        let btn = document.getElementById("button")
+        btn.addEventListener("click", () => { /* here add eveent listener is a method or function you can say and , yes here the written "click " it is a event which is going to happen , then after comma this is a arrow function  '()=>{}' , through which we mention what should happen on the page */
+            alert(" I was clicked by mis use of javascript")
+        })
+
+        let btnd = document.querySelector(".buttond")
+        btnd.addEventListener("click", () => { /* here add eveent listener is a method or function you can say and , yes here the written "click " it is a event which is going to happen , then after comma this is a arrow function  '()=>{}' , through which we mention what should happen on the page */
+            document.querySelector(".mandir").innerHTML = " Get Lost Mandir"
+        })
+
+        let btndt = document.querySelector(".buttodnd")
+        btndt.addEventListener("click", () => { /* here add eveent listener is a method or function you can say and , yes here the written "click " it is a event which is going to happen , then after comma this is a arrow function  '()=>{}' , through which we mention what should happen on the page */
+            document.querySelector(".mandir").innerHTML = " Get Lost Mandir <b> Now </b>"
+        })
+
+        let btndts = document.querySelector(".butstodnd")
+        btndts.addEventListener("dblclick", () => { /* here add eveent listener is a method or function you can say and , yes here the written "click " it is a event which is going to happen , then after comma this is a arrow function  '()=>{}' , through which we mention what should happen on the page */
+            document.querySelector(".mandir").innerHTML = " Get Lost Mandir <b> Now ! Just Now </b>"
+        })
+
+        let btnsdts = document.querySelector(".buztstodnd")
+        btnsdts.addEventListener("contextmenu", () => { /* here add eveent listener is a method or function you can say and , yes here the written "click " it is a event which is going to happen , then after comma this is a arrow function  '()=>{}' , through which we mention what should happen on the page */
+            alert(" Get Lost Mandir Now ! Just Now ")
+            /* here " contextmenu " means to open right click of the mentioned button or page */
+        })
+
+        let btndsdts = document.querySelector(".buaztstodnd")
+        btndsdts.addEventListener("keydown", (df) => { /* here add eveent listener is a method or function you can say and , yes here the written "click " it is a event which is going to happen , then after comma this is a arrow function  '()=>{}' , through which we mention what should happen on the page */
+            console.log(df)
+            /* here " keydown " means to take the input from keyboard " like if you click 'c' then it will take the 'c' as input and then pass through object (here :- df ) and then the " console.log " prints value which it is taken as input ( here as example 'c') */
+
+            /* here at starting written " btndsdts " because it will print everything while i hover the mouse on the targated button and clicking something on keyboard */
+        })
+
+        document.addEventListener("keydown", (dfd) => {
+            console.log(dfd) /* prints something in console */
+            console.log(dfd.key) /* prints the key ' which i praced ' in console */
+
+            console.log(dfd.code) /* prints the code ' which i praced ' in console */
+
+
+            /* here at starting written " document " because it will print everything while i hover the mouse on the webpage and clicking something on keyboard */
+            /* here " keydown " means to take the input from keyboard */
+        })
+    </script>
+</body>
+
+</html>

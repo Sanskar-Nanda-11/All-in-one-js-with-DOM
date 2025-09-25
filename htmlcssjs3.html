@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecting IDs Classes And More Attributes</title>
+    <style>
+        .alex {
+            border: 2px solid blue;
+            height: 100px;
+            width: 100px;
+            margin: 10px;
+            padding: 10px;
+            /* color: white; */
+            /* background-color: black */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="alex">Sanskar Nanda 1</div>
+        <div class="alex">Sanskar Nanda 2</div>
+        <div class="alex">Sanskar Nanda 3</div>
+        <div class="alex">Sanskar Nanda 4</div>
+        <div class="alex">Sanskar Nanda 5</div>
+        <div class="alex">Sanskar Nanda 6</div>
+        <div class="alex">Sanskar Nanda 7</div>
+        <div id="myname2" class="alex">Sanskar Nanda 8</div>
+        <div class="alex">Sanskar Nanda 9</div>
+        <div class="alex">Sanskar Nanda 10</div>
+    </div>
+    <div class="box3">
+        <div class="alex">Sanskar Nanda 1</div>
+        <div class="alex">Sanskar Nanda 2</div>
+        <div class="alex">Sanskar Nanda 3</div>
+        <div class="alex">Sanskar Nanda 4</div>
+        <div class="alex">Sanskar Nanda 5</div>
+        <div class="alex">Sanskar Nanda 6</div>
+        <div class="alex">Sanskar Nanda 7</div>
+        <div id="myname" class="alex">Sanskar Nanda 8</div>
+        <div class="alex">Sanskar Nanda 9</div>
+        <div class="alex">Sanskar Nanda 10</div>
+    </div>
+    <script>
+        console.log(" Murali ")
+        let ideas = document.getElementsByClassName("alex") /* Storing a data inside a variable by accessing through class name */
+        console.log(ideas) /* Printing The data ( which is previously stored inside a variable )) */
+
+        /* Note :- In The Above " getElementsByClassName " written because we can access many elements using single class name */
+
+        ideas[3].style.backgroundColor = "red" /* Adding inline style css by using javascript using array counting  */
+
+        ideas[13].style.backgroundColor = "Teal" /* Adding inline style css by using javascript using array counting  */
+
+        /* Indirectly The above code is to access a product using class name */
+
+
+        document.getElementById("myname2").style.backgroundColor = "green" /* Adding inline style css by using javascript using id selector  */
+
+        document.getElementById("myname").style.backgroundColor = "Magenta" /* Adding inline style css by using javascript using id selector  */
+
+        /* Note :- In The Above " getElementById " written because we have to access one element using single id selector */
+
+        document.querySelector(".box").style.backgroundColor = "blue" /* here it only selectes the first element (which class is box ) in the web page ( no mater what ) ( use class name with attach '.' if it is a class name ) */
+
+        // document.querySelectorAll(".box3") /* It Will Retuen Html collection ( like an Array ) so it is not use full */
+
+        document.querySelectorAll(".box3").forEach(element => {
+            console.log(element)                        /* Through This we can print the collection one by one */
+            element.style.backgroundColor = "yellow"        /* applying inline css on the collection of html tags */
+        });
+
+        /* document.querySelectorAll(".box").forEach(element => {
+            console.log(element) /* Do Not Know Uses */
+            // element[5].matches(".alex")
+        // }); */
+
+    </script>
+</body>
+
+</html>

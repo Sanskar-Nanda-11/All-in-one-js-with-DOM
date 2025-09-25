@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .red{
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="containerdh  red bg-green">
+        <div class="box" style="display: flex;" data-createdby="murali" data-conceptby="Sanskar" >Hey I am a box</div>
+<!-- here the data created by murali is a data attribute to store some information -->
+        <div class="boxds">Hey I am a box</div>
+        <script>
+            let div = document.createElement("div"); /* Here it creates a element (in html it calls as tag) dynamically */
+            div.innerHTML = "I have been inserted <b>by murali</b>"     /* here it sets the value inside the existing element */
+            div.setAttribute("class", "created");       /* here it set an class name (in js it calls as attributes )as " created " to targates this using class name */
+            /* from here comment one by one and check the changes */
+            // document.querySelector(".containerdh").after(div); /* it wil print this after the div tag ( which is already exist ) */
+            // document.querySelector(".containerdh").before(div); /* it wil print this before the div tag ( which is already exist) */
+            // document.querySelector(".containerdh").append(div); /* it will add this ( not existed div ) to the physical page at the end */
+            // document.querySelector(".containerdh").prepend(div); /* it will add this ( not existed div ) to the physical page at the start */
+            // document.querySelector(".containerdh").replaceWith(div); /* it will replace the existed value of div ( which is already existed in the page ) to this non existed div */
+            // document.querySelector(".containerdh").remove(); /* it will hide everything from page ( both exist and non exist div ) */
+        </script>
+        <script>
+            let cont = document.querySelector(".containerdh ")
+            /* from here comment one by one and check the changes because bellow every word has it own meaning and you will better know by applying everything */
+            cont.insertAdjacentHTML("beforebegin", "<b> I am under the water. Please h elp me here too much raining.... iuuuuooooo</b>")
+            cont.insertAdjacentHTML("beforeend" , "<b> I AM not under water . plese dont </b>")
+            cont.insertAdjacentHTML("afterbegin" , "<b> I AM not under heavy water . plese help me here too much raining </b>")
+            cont.insertAdjacentHTML("afterend" , "<b> I am on the earth , get lost </b>")
+            /* from here comment one by one and check the changes */
+            cont.insertAdjacentText("afterbegin" , " Good Morning ")
+            cont.insertAdjacentText("beforeend" , " Good Evening ")
+            cont.insertAdjacentText("beforebegin" , " Good Afternoon ")
+            cont.insertAdjacentText("afterend" , " Good Night ")
+            /* from here comment one by one and check the changes */
+            cont.insertAdjacentElement("afterbegin" , div)
+            cont.insertAdjacentElement("beforeend" , div)
+            cont.insertAdjacentElement("beforebegin" , div)
+            cont.insertAdjacentElement("afterend" , div)
+        </script>
+</body>
+
+</html>

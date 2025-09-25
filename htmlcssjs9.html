@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let obj = {
+            ds : "myname" ,
+            new : 8546 
+        }
+
+        // console.log(obj.ds)
+        // console.log(obj.new)
+
+        let cat = {
+            eat : "true"
+        }
+
+        // let tiger = Object.create(cat) /* through this we can inherit all the properties and the value from the mentioned object */
+
+        let whitetiger = {
+            sleep : "true"
+        }
+        
+        whitetiger.__proto__ = cat; /* in this line  we can access both proprty and values of ( whitetiger and cat ) object , in other way we say it inheritance ( here it it inherites all the properties and its values from whitetiger object to cat object ) */
+
+        console.log(cat.eat) // True 
+        console.log(cat.sleep)  // No answer :- undefined 
+        console.log(whitetiger.eat) // true 
+        console.log(whitetiger.sleep)  //  true
+
+
+        /* refer video no 80 folder not understand Object Oriented Programming */
+
+    </script>
+</body>
+</html>

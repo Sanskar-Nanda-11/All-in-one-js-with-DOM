@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        console.log(" Number One")
+        console.log(" Number Two")
+        console.log(" Number Three")
+        console.log(" Number Four")
+        function add(a, b) {
+            let d = a + b;  /* here the synchronous is not happening because its a instant function (like it takes input , retuens output) */
+            console.log(d)
+        }
+        add(10, 20)
+        add(30, 40)
+        add(50, 60)
+
+        console.log(" Nothing Here ")
+
+        setTimeout(() => {
+            function add(a, b) {
+                let d = a + b; /* here the Asynchronous is  happening because its a time duration function , so it will postponed to last */
+                console.log(d)
+            }
+            add(10, 20)
+            add(30, 40)
+            add(50, 60)
+        }, 1000);
+
+        console.log(" Number Five")
+        console.log(" Number Six")
+        console.log(" Number Seven")
+        console.log(" Number Eight")
+
+
+        const fd = () => { /*here calls the function */
+            console.log(" Prints Nothing ")     /* this function prints this */ 
+        }
+
+        // console.log(fd)
+
+        const callback = (src, fd) => {     /* here the data of callback or call of the function parsed " here parsed as :- 1st one 'Murali' as data and 2nd one 'fd' as function" */
+            console.log(src)  /* here prints the data ' murali ' */
+            fd()        /* then calls the function ' fd ' above */
+        }
+
+        const loadscript2 = (srdc, callback) => /*this is the function which takes the value as input :- 1st one src ( path of the file ) , 2nd one callback ( function ) */
+        {
+            let sc = document.createElement("script"); { /* create a dynamic script tag ( still not attached to page or dom ) and stores at sc variable */
+            sc.src = srdc;   /* here the the path of the file or script will store or mention like :-  <script src="htmlcssjs55eventdsbubble.html" >  */
+            sc.onload = () => callback(" Murali ", fd) /* here we say to script that " parse the value to the callback function and run yourself */
+            document.head.appendChild(sc); /* here we add the sc ( virtual dom ) to head tag of the page */
+        }
+    }
+
+    loadscript2("https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/prism.min.js" /* prisem.js */  , callback ) /* here we prse the value as name call ' loadscript2 ' */
+
+
+    /* here at the end first print 'murali ' then print 'prints nothing ' */
+    </script>
+</body>
+
+
+</html>

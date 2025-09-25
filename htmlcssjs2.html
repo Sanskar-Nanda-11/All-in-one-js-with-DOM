@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DOM CHildern Parent And Sibiling Nodes">
+    <meta name="keywords" content=" node , javascript ">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Child , Parent , Sibling Node </title>
+    <style>
+        /* .co{
+            border: 2px solid green;
+            margin: 10px;
+            padding: 10px;
+           
+        } */
+        /* .big{
+            display: flex;
+            flex-wrap: wrap;
+            border: 2px solid red;
+            margin: 10px;
+            padding: 10px;
+        } */
+        .newbox {
+            border: 2px solid blue;
+            margin: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="co">
+        <div class="big">
+            <div class="newbox">New1</div>
+            <div class="newbox">New2</div>
+            <div class="newbox">New3</div>
+            <div class="newbox">New4</div>
+        </div>
+    </div>
+    <script>
+        console.log("  Child , Parent , Sibling Node  ")
+        console.log(document.body) /* Showing The Html Body in console */
+        console.log(document.body.childNodes) /* showing child nodes like ex:- first one is between the starting of body tag and starting of div tag  , next is ' div.co ' , last one is div tag end and script tag stats *:- are childnodes */
+        console.log(document.body.childNodes[0]) /* in the above mentioned all the childnodes , accessing particular childnodes */
+        let df = document .body.childNodes /*storing the childnodes inside a variable */
+        console.log(df) /* printing the data from variable */
+        console.log(df[0]) /* no need to write whole (" document.body.childNodes[1] ") just use of storage variable to print or access the data */
+        console.log(df.firstchild) /* Accessing 1st child nodes (in which i access all the child nodes like space and all) */
+        console.log(df.lastchild) /* Accessing last child nodes (in which i access all the child nodes like space and all) */
+        console.log(df.firstElementChild)  /* Accessing First element child ( in this command you can not get any space as text or other attributes ) */
+    </script>
+</body>
+
+</html>

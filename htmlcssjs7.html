@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- <script>
+
+        function getData() {
+            return new Promise((resolve, reject) => {   /* here it returns a promise */
+                setTimeout(() => { /* set timeout function is here ( more info :- check previous previous file ) */
+                    resolve(455)        /* parse this value ( here 455 ) after 3.5 seconds */
+                }, 3500);
+            })
+        }
+        console.log("Loading modules 1") /* prints this in console */
+        console.log("Do something else 1")  /* prints this in console */
+        console.log("Load data 1 ") /* prints this in console */
+        let data = getData() /* here it calls get data function (above) and stores it in data variable */
+         data.then((v) => {         /* due to it is returns resolve it parse the value to the ( here :- v ) */
+            console.log(data) /* here prints the stored the data */
+            console.log("process data") /* prints this in console */
+            console.log("task_2") /* prints this in console */
+        })
+
+
+    </script> -->
+    <script>
+
+/* Note :- " async function " means it will work on background , if we put the " await " keyword inside an " async " function then it will wait until the targated one ends its tasks and then it wil continue after words tasks 
+
+Ex :- here it first runs line no :- 46 , 47 ,48  then at 49 it calls the async function which will print or retuen the result after 3.5 Seconds  till the 3.5second it will wait ( without running its afterward codes ) , and after 3.5second it will continue 
+
+Note 2:- if you do not add the " await " keyword inside " async " function then it will run the called function at backfoot and continue the code as usual */
+        async function getDatad() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve(4655);                  /* its a async function */
+                }, 3500);
+            });
+        }
+
+        async function main() {
+            console.log("Loading modules 2 ") /* prints this in console */
+            console.log("Do something else 2") /* prints this in console */
+            console.log("Load data 2") /* prints this in console */
+            let data =  await getDatad()    /* here it calls get data function (above) and stores it in data variable , and yes due to await keyword it will wait for the function retuens then it will continue after words tasks */
+            console.log(data)   /* prints the vale ( which returns from the function ) in console */
+            console.log("process data") /* prints this in console */
+            console.log("task 2") /* prints this in console */
+            
+        }
+        main() /*  calls the main function */
+    </script>
+</body>
+
+</html>
